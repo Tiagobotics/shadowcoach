@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shadowcoach</title><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#231417">
-<meta name="claude:search" content="App de treino de boxe, muay thai e MMA. Tem temporizador de rounds que canta combos em voz alta, biblioteca de combos, treinos prontos e análise de técnica por vídeo com esqueleto desenhado, sino de ringue e voz de treinador. Abre com quatro entradas grandes: Treinar, Câmara, Treinos e Combos. Fundo vermelho no round e azul no descanso, letras de cartaz de combate. Também: round timer, boxing coach, shadowboxing.">
+<title>Shadowcoach</title><link rel="manifest" href="manifest.webmanifest?v=6"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#0a0a0a">
+<meta name="claude:search" content="App de treino de boxe, muay thai e MMA. Tem temporizador de rounds que canta combos em voz alta, biblioteca de combos, treinos prontos e análise de técnica por vídeo com esqueleto desenhado, sino de ringue e voz de treinador. Abre com quatro entradas grandes: Treinar, Câmara, Treinos e Combos. Fundo preto com linhas brancas e azul no descanso, letras de cartaz de combate. Também: round timer, boxing coach, shadowboxing.">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(barlow400.woff2)}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow600.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(barlowc800.woff2)}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#130c0d);--ink:light-dark(#1a1012,#f7eeee);--dim:light-dark(#66565a,#bfaeb1);--line:light-dark(#e3d9da,#3d2c2f);--pan:light-dark(#fff,#20161a);--red:#c4122b;--blue:#123a9c;--link:light-dark(#b30f26,#ff8a98)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#fff;--dim:#b9b9bd;--line:#ffffff66;--pan:#161617;--red:#c4122b;--blue:#123a9c;--link:#ff8a98}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1;margin:0}
@@ -14,19 +13,19 @@ h2{font-size:38px}h3{font-size:25px}p{margin:6px 0}small{font-size:14px;color:va
 .w{max-width:960px;margin:auto;padding:0 max(16px,3vw)}
 button,.btn,input,select{font:inherit;color:inherit;min-height:44px;border-radius:6px}
 button,.btn{border:1px solid var(--line);background:var(--pan);padding:8px 16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.hot{background:var(--red);border-color:var(--red);color:#fff}
+.hot{background:#fff;border-color:#fff;color:#0a0a0a}
 input:not([type=checkbox]):not([type=file]),select{width:100%;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
-input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red);margin:0}
-:focus-visible,.btn:focus-within{outline:3px solid light-dark(#3c6cff,#9dbbff);outline-offset:2px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#fff;margin:0}
+:focus-visible,.btn:focus-within{outline:3px solid #9dbbff;outline-offset:2px}
 label{font-weight:600;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 [hidden]{display:none!important}a{color:var(--link)}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#msg{background:light-dark(#dfe7ff,#1c2c5e);padding:10px 0}
-#ring{background:var(--red);color:#fff;padding:20px 0 0;transition:background .3s}
-#ring[data-f=desc]{background:var(--blue)}#ring[data-f=prep],#ring[data-f=fim]{background:#231417}
+#msg{background:#1c2c5e;padding:10px 0}
+#ring{background:var(--bg);color:#fff;padding:20px 0 0;transition:background .3s}
+#ring[data-f=desc]{background:var(--blue)}
 #ring .in{display:grid;justify-items:center;text-align:center;gap:4px;min-height:min(56vh,440px);align-content:center}
 #fase{font-size:26px}#rel{font-size:clamp(120px,36vw,230px);line-height:.86;font-variant-numeric:tabular-nums}
 #canto{font-size:clamp(28px,7vw,44px);min-height:1.1em;text-wrap:balance}#info{font-size:16px;min-height:1.5em;max-width:46ch}
@@ -41,16 +40,15 @@ body.pres{overflow:hidden}
 </style>
 <div id="msg" role="status" hidden><div class="w row"><span id="msgt" style="flex:1 1 200px"></span><button id="undo" hidden>Anular</button></div></div>
 <style>
-#topo{background:#231417;color:#fff}#topo button{background:none;border:0;color:#fff;font-size:18px;padding-inline:4px;min-height:52px}
-#s-inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#s-inicio header{background:#231417;color:#fff}#s-inicio header .w{padding-block:22px 18px}#s-inicio h1{font-size:clamp(46px,14vw,84px)}#s-inicio header p{margin:4px 0 0}
-#menu{flex:1;display:grid;grid-auto-rows:1fr}#menu button{border:0;border-radius:0;display:block;text-align:left;color:#fff;min-height:112px;padding:16px max(16px,calc((100vw - 928px)/2));font-weight:400;font-size:17px;line-height:1.35}
-#menu b{display:block;font:800 clamp(40px,11.5vw,64px)/1 "Barlow Condensed",Impact,sans-serif;margin-bottom:4px}
-#menu>:nth-child(1){background:var(--red)}#menu>:nth-child(2){background:var(--blue)}#menu>:nth-child(3){background:#fff;color:#1a1012}#menu>:nth-child(4){background:#231417}
-@media(min-width:700px){#menu{grid-template-columns:1fr 1fr}#menu button{padding-inline:max(24px,3vw)}}
+#topo{background:var(--bg);color:#fff}#topo button{background:none;border:0;color:#fff;font-size:18px;padding-inline:4px;min-height:52px}
+#s-inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#s-inicio .w{flex:1;width:100%;display:flex;flex-direction:column;gap:14px;padding-block:18px 12px}
+#menu{flex:1;display:grid;grid-auto-rows:1fr;gap:14px;max-height:720px}#menu button{display:block;text-align:left;background:var(--bg);color:#fff;border:2px solid #fff;border-radius:14px;min-height:104px;padding:14px 20px;font-weight:400;font-size:17px;line-height:1.35}
+#menu button:active{background:#fff;color:#0a0a0a}@media(hover:hover){#menu button:hover{background:#fff;color:#0a0a0a}}
+#menu b{display:block;font:800 clamp(38px,11vw,56px)/1 "Barlow Condensed",Impact,sans-serif;margin-bottom:4px}
+#pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:var(--dim)}
 </style>
 <div id="topo" hidden><div class="w"><button id="casa">&#8249; Início</button></div></div>
-<section id="s-inicio"><header><div class="w"><h1>Shadowcoach</h1><p id="hist">Boxe, muay thai e MMA</p><p style="font-size:14px;opacity:.75">Versão 4</p></div><div class="cordas"></div></header>
-<div id="menu" onclick="const b=event.target.closest('button');if(b)location.hash=b.dataset.s"><button data-s="treinar"><b>Treinar</b>Rounds com sino e combos em voz alta</button><button data-s="analise"><b>Câmara</b>O treinador vê-te e corrige a técnica</button><button data-s="treinos"><b>Treinos</b>9 planos prontos a usar</button><button data-s="combos"><b>Combos</b>31 combos, favoritos e os teus</button></div></section>
+<section id="s-inicio"><div class="cordas"></div><div class="w"><nav id="menu" aria-label="Secções"><button data-s="treinar"><b>Treinar</b>Rounds com sino e combos em voz alta</button><button data-s="treinos"><b>Treinos</b>9 planos prontos a usar</button><button data-s="analise"><b>Câmara</b>O treinador vê-te e corrige a técnica</button><button data-s="combos"><b>Combos</b>34 combos, favoritos e os teus</button></nav><div id="pe"><span id="hist"></span><span>Versão 6</span></div></div></section>
 <section id="s-treinar" hidden>
 <div id="ring" data-f="pronto"><div class="w in"><h1 id="fase">Treino livre</h1><div class="big" id="rel">3:00</div><div class="big" id="canto" aria-live="polite"></div><div id="info"></div>
 <div class="row"><button id="go">Começar</button><button id="pula">Saltar</button><button id="para">Terminar</button></div></div><div class="cordas"></div></div>
@@ -64,9 +62,9 @@ body.pres{overflow:hidden}
 <style>
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .it{border-top:1px solid var(--line);padding:16px 0}.it .t{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
-.seq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.seq span{background:var(--red);color:#fff;border-radius:4px;padding:3px 10px;font-weight:600}
-.seq .k{background:var(--blue)}.seq .m{background:light-dark(#3a2a2e,#59434a)}
-#criar{background:light-dark(#f7eff0,#20161a);padding:16px;border-radius:8px;margin:14px 0}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.seq span{background:#fff;color:#0a0a0a;border:1px solid #fff;border-radius:4px;padding:3px 10px;font-weight:600}
+.seq .k{background:var(--blue);color:#fff;border-color:var(--blue)}.seq .m{background:transparent;color:#fff}
+#criar{background:var(--pan);padding:16px;border-radius:8px;margin:14px 0}
 ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
 </style>
 <section id="s-combos" hidden><div class="w"><h2>Combos</h2><p>Em base ortodoxa, mão esquerda à frente. Se fores canhoto, troca os lados.</p>
@@ -76,11 +74,11 @@ ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <section id="s-treinos" hidden><div class="w"><h2>Treinos</h2><p>Escolhe um e o temporizador trata dos rounds, do sino e dos descansos.</p><div class="fil" id="fT"></div><div id="lT"></div>
 <small>Se sentires dor aguda, tonturas ou aperto no peito, para. Aquece 5 minutos antes de bater com força.</small></div></section>
 <style>
-#pal{position:relative;background:#120a0c;border-radius:8px;overflow:hidden;margin:16px 0}#pal canvas{display:block;width:100%;max-height:62vh;object-fit:contain}
-.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--red)}
-#ver{background:var(--blue);color:#fff;padding:18px;border-radius:8px;margin:16px 0}#ver .big{font-size:52px}
+#pal{position:relative;background:#0a0a0a;border-radius:8px;overflow:hidden;margin:16px 0}#pal canvas{display:block;width:100%;max-height:62vh;object-fit:contain}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:#fff}
+#ver{border:2px solid #fff;color:#fff;padding:18px;border-radius:8px;margin:16px 0}#ver .big{font-size:52px}
 .cr{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.cr p{grid-column:1/-1;margin:2px 0}
-.tag{font-weight:600}.n2{color:light-dark(#0b6b3a,#6fdc9f)}.n1{color:light-dark(#8a5200,#ffc46b)}.n0{color:var(--link)}
+.tag{font-weight:600}.n2{color:#6fdc9f}.n1{color:#ffc46b}.n0{color:var(--link)}
 .cr canvas{grid-column:1/-1;max-width:320px;width:100%;border-radius:6px;margin-top:6px}
 .fbtn{position:relative;flex:1 1 180px}.fbtn input{position:absolute;opacity:0;width:1px;height:1px}
 </style>
@@ -90,24 +88,24 @@ ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
 <ol><li>Apoia o telemóvel à altura da anca, a 2 ou 3 metros.</li><li>Fica em diagonal para a câmara, com o corpo inteiro na imagem.</li><li>Faz 5 a 10 repetições e volta sempre à guarda.</li></ol>
 <div class="row" id="esc"><label class="btn hot fbtn" for="vG">Gravar vídeo<input id="vG" type="file" accept="video/*" capture="user"></label><label class="btn fbtn" for="vE">Escolher vídeo<input id="vE" type="file" accept="video/*"></label></div>
 <div id="corre" hidden><p id="est" role="status"></p><div class="prog"><i id="pb"></i></div><button id="stop">Cancelar</button></div>
-<div id="pal" hidden><canvas id="cv"></canvas></div><div id="res"></div>
+<div id="pal" hidden><canvas id="cv"></canvas></div><div id="outra" hidden style="padding-top:16px"><button class="hot" id="oRep" style="width:100%;min-height:64px;font-size:20px">Repetir o mesmo treino</button><button id="oMud" style="width:100%;min-height:52px;margin-top:10px">Mudar opções</button></div><div id="res"></div>
 <p><small>A imagem é analisada no teu dispositivo e não é enviada nem guardada. A avaliação usa ângulos e distâncias medidos numa imagem 2D: apanha erros grandes, como a mão baixa, mas não vê força, rotação fina nem a posição do punho. Não substitui um treinador.</small></p>
 <div id="prog"></div></div></section>
 <style>
-#live,#wiz{position:fixed;inset:0;z-index:30;background:#120a0c;color:#fff}
+#live,#wiz{position:fixed;inset:0;z-index:30;background:#0a0a0a;color:#fff}
 #live canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#lt0{position:absolute;inset:0 0 auto;background:#120a0cd9;padding:10px 16px 14px;text-align:center}
+#lt0{position:absolute;inset:0 0 auto;background:#0a0a0ad9;padding:10px 16px 14px;text-align:center}
 #lt0 .row{justify-content:space-between;font-weight:600;font-size:18px;flex-wrap:nowrap}#lr{font-size:44px;font-variant-numeric:tabular-nums}
 #lq{font-size:clamp(34px,9.5vw,66px);text-wrap:balance;margin-top:6px}
-#lx{position:absolute;inset:auto 0 0}#ld{text-align:center;padding:14px;font-size:clamp(34px,10vw,66px);background:#120a0cd9}#ld:empty{display:none}#ld.b{background:#0b6b3ae6}#ld.m{background:#c4122be6}
-#lx .row{padding:12px 16px 16px;background:#120a0cd9}#lx button,#wiz .ops button,#wv,#wf{min-height:56px;background:transparent;color:#fff;border-color:#ffffff80}#lx button{flex:1}
-#wiz{overflow:auto;background:var(--blue)}#wiz .w{min-height:100%;display:flex;flex-direction:column;padding-block:16px 24px;gap:16px;max-width:620px}
-#wiz h2{font-size:clamp(40px,11vw,60px)}#wiz .ops{display:grid;gap:12px}#wiz .ops button{min-height:78px;font-size:21px;flex-direction:column;border-width:2px;line-height:1.25}#wiz .ops small{color:#d5defa;font-weight:400}
-#wiz .ops button[aria-pressed=true]{background:#fff;color:#0f1f52;border-color:#fff}#wiz .ops button[aria-pressed=true] small{color:#34437a}
-#wiz .l{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}#wiz .l button{min-height:52px;font-size:17px;padding-inline:4px}#wiz .s{grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}#wiz #wc>div{min-width:0}#wp{width:100%;height:26vh;object-fit:contain;background:#0c1c4e;border-radius:6px;display:block}#wgo{position:sticky;bottom:12px}#lq.n{font-size:min(46vw,38vh);line-height:.9}#wgo{width:100%;min-height:68px;font-size:22px;margin-top:auto}#wiz p{margin:0 0 8px;font-weight:600}
+#lx{position:absolute;inset:auto 0 0}#ld{text-align:center;padding:14px;font-size:clamp(34px,10vw,66px);background:#0a0a0ad9}#ld:empty{display:none}#ld.b{background:#0b6b3ae6}#ld.m{background:#c4122be6}
+#lx .row{padding:12px 16px 16px;background:#0a0a0ad9}#lx button,#wiz .ops button,#wv,#wf{min-height:56px;background:transparent;color:#fff;border-color:#ffffff80}#lx button{flex:1}
+#wiz{overflow:auto}#wiz .w{min-height:100%;display:flex;flex-direction:column;padding-block:16px 24px;gap:16px;max-width:620px}
+#wiz h2{font-size:clamp(40px,11vw,60px)}#wiz .ops{display:grid;gap:12px}#wiz .ops button{min-height:78px;font-size:21px;flex-direction:column;border-width:2px;line-height:1.25}#wiz .ops small{color:var(--dim);font-weight:400}
+#wiz .ops button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}#wiz .ops button[aria-pressed=true] small{color:#444}
+#wiz .l{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}#wiz .l button{min-height:52px;font-size:17px;padding-inline:4px}#wiz .s{grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}#wiz #wc>div{min-width:0}#wp{width:100%;height:26vh;object-fit:contain;background:var(--pan);border-radius:6px;display:block}#wgo{position:sticky;bottom:12px}#lq.n{font-size:min(46vw,38vh);line-height:.9}#wgo{width:100%;min-height:68px;font-size:22px;margin-top:auto}#wiz p{margin:0 0 8px;font-weight:600}
 </style>
 <div id="wiz" hidden role="dialog" aria-labelledby="wt"><div class="w"><div class="row" style="justify-content:space-between"><button id="wv">Voltar</button><button id="wf">Fechar</button></div><h2 id="wt"></h2><div id="wpb" hidden><canvas id="wp" width="320" height="240"></canvas><p id="wpt" role="status" style="font-weight:400;margin-top:6px"></p></div><div id="wc" style="display:grid;gap:18px"></div><button class="hot" id="wgo" hidden>Começar</button></div></div>
-<div id="live" hidden role="dialog" aria-label="Treino com a câmara"><canvas id="lc"></canvas><div id="lt0"><div class="row"><span id="ln"></span><span class="big" id="lr"></span><span id="lb"></span></div><div class="big" id="lq"></div></div><div id="lx"><div class="big" id="ld" aria-live="polite"></div><div class="row"><button id="lt">Trocar câmara</button><button id="lf" style="background:var(--red);border-color:var(--red)">Terminar</button></div></div></div>
+<div id="live" hidden role="dialog" aria-label="Treino com a câmara"><canvas id="lc"></canvas><div id="lt0"><div class="row"><span id="ln"></span><span class="big" id="lr"></span><span id="lb"></span></div><div class="big" id="lq"></div></div><div id="lx"><div class="big" id="ld" aria-live="polite"></div><div class="row"><button id="lt">Trocar câmara</button><button id="lf" style="background:#fff;border-color:#fff;color:#0a0a0a">Terminar</button></div></div></div>
 
 <video id="vid" muted playsinline preload="auto" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
 <script>
@@ -338,7 +336,7 @@ function pinta(){
  $('lC').innerHTML=l.map(c=>`<div class="it"><div class="t"><div><small>${esc(DIS[c.d])}, ${c.tipo?'criado por ti':NIV[c.n]}</small>${seq(c.g)}</div><button data-f="${esc(c.id)}" aria-pressed="${fav().includes(c.id)}">${fav().includes(c.id)?'Remover':'Favorito'}</button></div>${c.x?`<p>${esc(c.x)}</p>`:''}${c.tipo?`<button data-x="${esc(c.id)}">Apagar</button>`:''}</div>`).join('')||`<p class="it">${fc==='fav'?'Ainda não tens favoritos. Marca os combos que queres treinar e escolhe “Favoritos” no temporizador.':'Ainda não criaste combos.'}</p>`;
  fil($('fT'),[['todos','Todos'],...Object.entries(DIS),['fisico','Físico']],ft,k=>{ft=k;pinta()});
  $('lT').innerHTML=TR.filter(t=>ft==='todos'||t.d===ft).map(t=>{const m=Math.round((t.r.length*(t.t+t.p)-t.p)/60);return`<div class="it"><div class="t"><div><h3>${t.nome}</h3><small>${DIS[t.d]||'Físico'}, ${NIV[t.n].toLowerCase()}, ${m} min</small></div><button class="hot" data-t="${t.id}">Usar</button></div><p>${t.r.length} rounds de ${fmt(t.t)}, descanso de ${fmt(t.p)}</p><details><summary style="cursor:pointer;padding:8px 0;font-weight:600">Ver rounds</summary><ol>${t.r.map(r=>`<li><strong>${r[0]}.</strong> ${r[1]}</li>`).join('')}</ol></details></div>`}).join('');
- const s=[...docs.values()].filter(x=>x.tipo==='sessao'),sem=s.filter(x=>x.q>Date.now()-6048e5);$('hist').textContent=s.length?`Últimos 7 dias: ${sem.length} ${sem.length===1?'treino':'treinos'}, ${Math.round(sem.reduce((a,x)=>a+x.min,0))} min de rounds`:'Boxe, muay thai e MMA';
+ const s=[...docs.values()].filter(x=>x.tipo==='sessao'),sem=s.filter(x=>x.q>Date.now()-6048e5);$('hist').textContent=s.length?`Últimos 7 dias: ${sem.length} ${sem.length===1?'treino':'treinos'}, ${Math.round(sem.reduce((a,x)=>a+x.min,0))} min de rounds`:'';
  const an=[...docs.values()].filter(x=>x.tipo==='analise').sort((a,b)=>b.q-a.q).slice(0,8);$('prog').innerHTML=an.length?`<h3 style="margin-top:20px">Análises anteriores</h3>`+an.map(a=>`<div class="cr"><strong>${esc(TEC[a.tec])}</strong><strong>${esc(a.pontos)}/100</strong><small>${new Date(a.q).toLocaleDateString('pt-PT')}</small></div>`).join(''):''}
 $('lC').onclick=e=>{const{f,x}=e.target.dataset;if(f){const a=fav();gravar({id:'favoritos',ids:a.includes(f)?a.filter(i=>i!==f):[...a,f]})}if(x)apagar(x)};
 $('lT').onclick=e=>{const t=TR.find(t=>t.id===e.target.dataset.t);if(!t)return;if(st&&st.f!=='fim')return dizer('Termina primeiro o treino que está a decorrer.');st=null;plano=t;vai('treinar')};
@@ -351,18 +349,18 @@ $('menu').onclick=e=>{const b=e.target.closest('button');if(b){if(col)dizer('');
 const rota=()=>{const t=location.hash.slice(1)||'inicio';if($('s-'+t)&&t!==tab)vai(t,false)};addEventListener('hashchange',rota);
 
 // ---- Análise por vídeo
-const VERSAO='4';let modelo=null,cancel=false;const LIG=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
+const VERSAO='6';let modelo=null,cancel=false;const LIG=[[5,7],[7,9],[6,8],[8,10],[5,6],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
 const est=(t,p)=>{$('est').textContent=t;if(p!=null)$('pb').style.width=p*100+'%'};
 const fora=!window.claude?.use;let pMo=null,prgs=0;
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error('rede'));document.head.append(s)});
 // Primeiro tenta num processo à parte; se o browser não deixar, corre na própria página
 let motor=null,espera=new Map,nId=0;
 function trabalhador(){return new Promise((ok,no)=>{let w,z;const mau=e=>{clearTimeout(z);w?.terminate();if(motor===w)motor=null;for(const[,n]of espera.values())n(Error('motor'));espera.clear();no(e)};
- try{w=new Worker('motor.js?v=4')}catch(e){return no(e)}z=setTimeout(()=>mau(Error('tempo')),60000);w.onerror=()=>mau(Error('motor'));
+ try{w=new Worker('motor.js?v=6')}catch(e){return no(e)}z=setTimeout(()=>mau(Error('tempo')),60000);w.onerror=()=>mau(Error('motor'));
  w.onmessage=({data:d})=>{if(d.p)prgs=d.p;else if(d.pronto){clearTimeout(z);motor=w;ok()}else if(d.id==null)mau(Error(d.erro));else{const f=espera.get(d.id);espera.delete(d.id);d.erro?f?.[1](Error(d.erro)):f?.[0](d.r)}};
  w.postMessage({prepara:1})})}
 function carrega(){return pMo??=(async()=>{try{await trabalhador();return modelo=true}catch(e){if(e.message==='rede')throw e;prgs=0}
- if(!window.Motor)await script('motor.js?v=4');const p=x=>prgs=x;
+ if(!window.Motor)await script('motor.js?v=6');const p=x=>prgs=x;
  try{await Motor.prepara(p)}catch(e){if(e.message!=='gpu')throw e;await script('tf.min.js');await Motor.prepara(p,window.tf)}
  return modelo=true})().catch(e=>{pMo=null;modelo=null;throw e})}
 const q=document.createElement('canvas');q.width=q.height=192;const qx=q.getContext('2d',{willReadFrequently:true});
@@ -371,7 +369,7 @@ async function pose(src,W,H,ant){let c=null;if(ant){const v=ant.filter(p=>p[2]>.
  let d;if(motor){const img=qx.getImageData(0,0,192,192),id=++nId;d=await new Promise((ok,no)=>{espera.set(id,[ok,no]);motor.postMessage({id,img},[img.data.buffer])})}else d=await Motor.passo(qx.getImageData(0,0,192,192));const r=[];for(let i=0;i<17;i++)r.push([c[0]+d[i*3+1]*c[2],c[1]+d[i*3]*c[2],d[i*3+2]]);return r}
 function desenha(cv,src,W,H,k){const m=Math.min(1,720/Math.max(W,H));cv.width=W*m;cv.height=H*m;const x=cv.getContext('2d');x.drawImage(src,0,0,cv.width,cv.height);const e=Math.max(3,cv.height/130);x.lineWidth=e;x.lineCap='round';for(const[a,b]of LIG)if(k[a][2]>.3&&k[b][2]>.3){x.strokeStyle=a===5&&b===7||a===7?'#ffd23c':a===6&&b===8||a===8?'#5fb4ff':'#fff';x.beginPath();x.moveTo(k[a][0]*m,k[a][1]*m);x.lineTo(k[b][0]*m,k[b][1]*m);x.stroke()}x.fillStyle='#ff2746';for(const j of[0,9,10])if(k[j][2]>.3){x.beginPath();x.arc(k[j][0]*m,k[j][1]*m,e*1.6,0,7);x.fill()}}
 const seek=(v,t)=>new Promise(ok=>{let f=0;const fim=()=>{if(!f){f=1;clearTimeout(z);v.removeEventListener('seeked',fim);ok()}},z=setTimeout(fim,2500);v.addEventListener('seeked',fim);v.currentTime=t});
-async function analisa(file){const v=$('vid'),url=URL.createObjectURL(file);cancel=false;$('esc').hidden=true;$('corre').hidden=false;$('res').innerHTML='';$('pal').hidden=true;dizer('');
+async function analisa(file){const v=$('vid'),url=URL.createObjectURL(file);cancel=false;$('esc').hidden=true;$('corre').hidden=false;$('res').innerHTML='';$('pal').hidden=$('outra').hidden=true;dizer('');
  try{const z=setInterval(()=>est('A preparar o analisador',prgs),200);est('A preparar o analisador',prgs);try{await carrega()}finally{clearInterval(z)}est('A abrir o vídeo',0);
   await new Promise((ok,no)=>{const z=setTimeout(()=>no(Error('video')),20000);v.onloadeddata=()=>{clearTimeout(z);ok()};v.onerror=()=>{clearTimeout(z);no(Error('video'))};v.src=url;v.load();v.play().then(()=>v.pause()).catch(()=>{})});v.pause();
   let D=v.duration;if(!isFinite(D)){await seek(v,1e6);D=isFinite(v.duration)?v.duration:v.currentTime}const tot=Math.min(D,15),W=v.videoWidth,H=v.videoHeight,n=Math.floor(tot*20);if(!W||n<20)throw Error('curto');
@@ -396,7 +394,7 @@ $('aD').onchange=tecs;tecs();
 const podeLive=()=>fora&&!!navigator.mediaDevices?.getUserMedia;let lv=null,lado='user',passo=0,O={d:'boxe',modo:'combos',n:1,base:'orto',dur:120,r:3,p:60,prep:10};
 try{const g=JSON.parse(localStorage.getItem('direto'));if(g&&DIS[g.d]&&(g.modo==='combos'||TD[g.d].includes(g.modo)))O={...O,...g,dur:g.dur||120}}catch(e){}
 const ops=(k,l,c='')=>`<div class="ops ${c}">${l.map(([v,n,x])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(O[k])===String(v)}">${n}${x?`<small>${x}</small>`:''}</button>`).join('')}</div>`;
-function wiz(p){passo=p;$('wiz').hidden=false;document.body.classList.add('pres');$('wgo').hidden=p<2;$('wv').style.visibility=p?'':'hidden';
+function wiz(p){passo=p;$('wiz').hidden=false;document.body.classList.add('pres');entra();$('wgo').hidden=p<2;$('wv').style.visibility=p?'':'hidden';
  $('wt').textContent=['O que vais treinar?','Como queres treinar?','Últimos detalhes'][p];
  $('wc').innerHTML=p===0?ops('d',[['boxe','Boxe','Mãos, esquivas e jogo de pés'],['muay','Muay Thai','Mãos, pontapés, joelhos e cotovelos'],['mma','MMA','Trocação, sprawl e entradas']]):
  p===1?ops('modo',[['combos','Combos ditos em voz alta','Eu digo, tu bates, eu corrijo no fim de cada um'],...TD[O.d].map(k=>[k,TEC[k],k==='livre'?'Bates à vontade e eu vou corrigindo':k==='guarda'?'Só mãos, base e postura':'Repetes e eu corrijo cada golpe'])]):
@@ -412,7 +410,7 @@ $('wv').onclick=()=>wiz(passo-1);$('wf').onclick=wfecha;$('direto').onclick=()=>
 async function camara(){const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:lado,width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}});const v=$('vid');v.srcObject=s;await v.play();return s}
 const dl=(t,c='')=>{$('ld').textContent=t;$('ld').className='big '+c},combo=t=>$('lq').textContent=t;
 const troca=g=>O.base==='canh'?g.replace(/esquerd|direit/g,m=>m==='esquerd'?'direit':'esquerd'):g; // canhoto: combos em espelho
-$('wgo').onclick=async()=>{audio();const jaLigada=pre?.c;pre=null;$('wiz').hidden=true;$('live').hidden=false;document.body.classList.add('pres');$('res').innerHTML='';dizer('');numero('');$('ln').textContent=DIS[O.d];$('lb').textContent='';$('lr').textContent='';dl('A ligar a câmara');$('lc').getContext('2d').clearRect(0,0,9999,9999);
+$('wgo').onclick=async()=>{audio();const jaLigada=pre?.c;pre=null;$('wiz').hidden=true;$('live').hidden=false;document.body.classList.add('pres');entra();$('res').innerHTML='';dizer('');numero('');$('ln').textContent=DIS[O.d];$('lb').textContent='';$('lr').textContent='';dl('A ligar a câmara');$('lc').getContext('2d').clearRect(0,0,9999,9999);
  const co=O.modo==='combos',L=lv={o:{...O},co,tec:co?'livre':O.modo,a:Analise.vivo({tecs:co&&O.d!=='boxe'?['livre','pontape']:[co?'livre':O.modo],base:O.base}),bons:0,n:0,falou:0,r:1};prende();
  try{const s=await(jaLigada||camara());if(lv!==L)return s?.getTracks().forEach(t=>t.stop());L.s=s;ciclo(L)}catch(e){if(lv!==L)return;sai();dizer(e.name==='NotAllowedError'?'Tens de autorizar a câmara nas definições do browser para esta página.':e.name==='NotFoundError'?'Não encontrei nenhuma câmara neste dispositivo.':'Não consegui ligar a câmara. Fecha outras apps que a usem e tenta outra vez.')}};
 const numero=t=>{$('lq').textContent=t;$('lq').className='big n'};
@@ -444,9 +442,13 @@ async function ciclo(L){const v=$('vid'),cv=$('lc'),t0=performance.now(),ag=()=>
    else if(L.cb&&t>=L.cb.fim){const d=L.cb.d,m={};for(const x of d)if(!x.bom)m[x.dica]=(m[x.dica]||0)+1;const p=Object.entries(m).sort((a,b)=>b[1]-a[1])[0],bom=d.length&&d.filter(x=>x.bom).length>=d.length/2,tx=!d.length?'Não vi os golpes':bom?um('Bom combo',elogio()):p[0];dl(tx,!d.length?'':bom?'b':'m');fala(tx,1);combo('');L.cb=null;L.prox=t+1.9}}
   await new Promise(r=>requestAnimationFrame(r))}}
 const VAZIO=Array.from({length:17},()=>[0,0,0]);
-function sai(){const L=lv;lv=null;L?.s?.getTracks().forEach(t=>t.stop());$('vid').srcObject=null;$('live').hidden=true;document.body.classList.remove('pres');solta()}
-function vivoFim(tempo){const L=lv;if(!L)return;sai();if(tempo!==true)cala();if(L.f==='prep')return;
- const r=L.a.fim();if(r.erro)$('res').innerHTML=`<p class="it"><strong>${esc(r.erro)}</strong></p>`;else{for(const c of r.crit)c.frame=null;resultado(r,[],null,0,0,L.tec,false)}$('res').scrollIntoView({block:'start'})}
+function sai(){const L=lv;lv=null;L?.s?.getTracks().forEach(t=>t.stop());$('vid').srcObject=null;$('live').hidden=true;document.body.classList.remove('pres');$('outra').hidden=false;$('outra').scrollIntoView({block:'start'});solta()}
+function vivoFim(tempo){const L=lv;if(!L)return;sai();if(tempo!==true)cala();if(!L.f||L.f==='prep')return tempo==='volta'?0:wiz(2);
+ const r=L.a.fim();if(r.erro)$('res').innerHTML=`<p class="it"><strong>${esc(r.erro)}</strong></p>`;else{for(const c of r.crit)c.frame=null;resultado(r,[],null,0,0,L.tec,false)}$('outra').scrollIntoView({block:'start'})}
+$('oRep').onclick=()=>$('wgo').onclick();$('oMud').onclick=()=>{dizer('');wiz(2)};
+// O botão "voltar" do telemóvel fecha a câmara ou as opções e fica nesta página, em vez de ir para o início.
+history.scrollRestoration='manual';let cam=!!history.state?.cam;function entra(){if(!cam){history.pushState({cam:1},'');cam=true}}
+addEventListener('popstate',e=>{const era=cam;cam=!!e.state?.cam;if(!era||cam)return;const ca=location.hash==='#analise';if(lv)vivoFim('volta');else if(!$('wiz').hidden)wfecha();else if(ca)history.back()});
 $('lf').onclick=vivoFim;$('lt').onclick=async()=>{const L=lv;if(!L||!L.s||L.troca)return;L.troca=1;L.s.getTracks().forEach(t=>t.stop());lado=lado==='user'?'environment':'user';try{L.s=await camara()}catch(e){lado=lado==='user'?'environment':'user';try{L.s=await camara()}catch(x){L.troca=0;return vivoFim()}}L.troca=0;if(lv!==L)L.s.getTracks().forEach(t=>t.stop())};
 {const p=podeLive();$('direto').hidden=$('ouv').hidden=!p;$('soVideo').hidden=p}
 // Versão nova instalada enquanto a app estava aberta: recarrega sozinha, mas só se estiveres parado na entrada.
